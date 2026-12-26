@@ -24,6 +24,11 @@ lint = { cmd = "mojolint --lsp -I src src tests" }
 [package]
 name = "hashes-mojo"
 version = "0.2.5"
+description = "Pure-Mojo CRC-32, MurmurHash3 x86-32, and XXH64 — the hashes Apache Iceberg and Parquet need."
+homepage = "https://magmalake.dev"
+repository = "https://github.com/magmalake/hashes.mojo"
+license = "Apache-2.0"
+license-file = "LICENSE"
 
 [package.build]
 backend = { name = "pixi-build-mojo", version = "0.3.*" }
