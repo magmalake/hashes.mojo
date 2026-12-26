@@ -162,6 +162,13 @@ pixi shelf add hashes-mojo     # pixi mode (git source dependency)
 
 Working with a coding agent? `npx skills add mojoshelf/mojoshelf --skill mojoshelf-consume --yes` teaches it to find and install tins itself — it installs the `shelf` CLI too.
 
+From 0.2.5 it is also a prebuilt conda package on [Mojo Forge](https://forge.mojolang.org), named `hashes`, for `osx-arm64` and `linux-64`. It is precompiled, so it needs exactly the Mojo version it was built with (1.3.0 for 0.2.5):
+
+```sh
+pixi workspace channel add https://conda.modular.com/max https://forge.mojolang.org
+pixi add hashes
+```
+
 Or as a plain source dependency: `-I ../hashes.mojo/src`, no FFI, no link
 flags.
 
