@@ -166,7 +166,7 @@ From 0.2.5 it is also a prebuilt conda package on [Mojo Forge](https://forge.moj
 
 ```sh
 pixi workspace channel add https://conda.modular.com/max https://forge.mojolang.org
-pixi add hashes
+pixi add "https://forge.mojolang.org::hashes"
 ```
 
 Or as a plain source dependency: `-I ../hashes.mojo/src`, no FFI, no link
