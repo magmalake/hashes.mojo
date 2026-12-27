@@ -1,6 +1,6 @@
 # hashes.mojo
 
-[![mojoshelf](https://mojoshelf.org/badge/hashes-mojo.svg)](https://mojoshelf.org/tins/hashes-mojo) [![mojo nightly](https://mojoshelf.org/badge/hashes-mojo/nightly.svg)](https://mojoshelf.org/tins/hashes-mojo) [![Used by](https://mojourney.dev/badge/magmalake/hashes.mojo/used-by.svg)](https://mojourney.dev/repos/magmalake/hashes.mojo#used-by) [![Mojo version](https://mojourney.dev/badge/magmalake/hashes.mojo/mojo.svg)](https://mojourney.dev/repos/magmalake/hashes.mojo)
+[![Mojo Forge](https://img.shields.io/badge/Mojo_Forge-hashes-0ea5e9)](https://prefix.dev/channels/mojo-forge/packages/hashes) [![Used by](https://mojourney.dev/badge/magmalake/hashes.mojo/used-by.svg)](https://mojourney.dev/repos/magmalake/hashes.mojo#used-by) [![Mojo version](https://mojourney.dev/badge/magmalake/hashes.mojo/mojo.svg)](https://mojourney.dev/repos/magmalake/hashes.mojo)
 
 [![CI](https://github.com/magmalake/hashes.mojo/actions/workflows/ci.yml/badge.svg)](https://github.com/magmalake/hashes.mojo/actions/workflows/ci.yml)
 
@@ -154,20 +154,18 @@ compiler version that produced it and refused by any other, so bench-mojo is
 pinned at a revision built with the same Mojo release as this repo,
 `mojo-compiler ==1.3.0`.
 
-## Install as a mojoshelf tin
+## Install
+
+`hashes` is on [Mojo Forge](https://forge.mojolang.org), prebuilt for macOS (Apple silicon) and Linux (x86-64). It needs exactly Mojo 1.3.0:
 
 ```sh
-pixi shelf add hashes-mojo     # pixi mode (git source dependency)
+pixi init app -c conda-forge -c https://conda.modular.com/max -c https://forge.mojolang.org && cd app
+pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::hashes"
 ```
 
-Working with a coding agent? `npx skills add mojoshelf/mojoshelf --skill mojoshelf-consume --yes` teaches it to find and install tins itself — it installs the `shelf` CLI too.
-
-From 0.2.5 it is also a prebuilt conda package on [Mojo Forge](https://forge.mojolang.org), named `hashes`, for `osx-arm64` and `linux-64`. It is precompiled, so it needs exactly the Mojo version it was built with (1.3.0 for 0.2.5):
-
-```sh
-pixi workspace channel add https://conda.modular.com/max https://forge.mojolang.org
-pixi add "https://forge.mojolang.org::hashes"
-```
+[mojoshelf](https://mojoshelf.org) has `hashes-mojo` 0.2.5, which `pixi shelf add hashes-mojo`
+builds from source. Use one or the other in a project: they install
+the same files.
 
 Or as a plain source dependency: `-I ../hashes.mojo/src`, no FFI, no link
 flags.
