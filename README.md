@@ -163,10 +163,6 @@ pixi init app -c conda-forge -c https://conda.modular.com/max -c https://forge.m
 pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::hashes"
 ```
 
-[mojoshelf](https://mojoshelf.org) has `hashes-mojo` 0.2.5, which `pixi shelf add hashes-mojo`
-builds from source. Use one or the other in a project: they install
-the same files.
-
 Or as a plain source dependency: `-I ../hashes.mojo/src`, no FFI, no link
 flags.
 
